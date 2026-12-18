@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%23102743%22%20stroke%3D%22%23dbac53%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20fill%3D%22%23ffdf88%22%20d%3D%22M16%203%2019%209%2016%2014%2013%209Z%22%2F%3E%3Cg%20fill%3D%22%23ffdf88%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2210%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2210%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2217%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2223%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2223%22%20r%3D%222.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><meta name="theme-color" content="#101c2e"><meta name="description" content="주사위로 이동하고 영토를 넓혀 제국을 세우세요. 4개국의 가로형 전략 보드게임"><title>Dice of Empires · 제국의 시대</title>
 <style>
-*{box-sizing:border-box} body{touch-action:manipulation;margin:0;background:#101c2e;color:#fff2cb;font-family:"Malgun Gothic",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent} body{touch-action:manipulation;margin:0;background:#101c2e;color:#fff2cb;font-family:"Malgun Gothic",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
 [hidden]{display:none!important}#app{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden;isolation:isolate;--gold:#ffdc87;--navy:#08192b;--v:min(.1vw,.1777dvh);--panel:min(16.3%,34dvh)}
 #world,#ui,#touch{position:absolute;width:100%;height:100%;inset:0}
 #ui{pointer-events:none}
@@ -72,7 +72,7 @@ button:focus-visible{outline:3px solid #fff}button:disabled{cursor:default;opaci
 #prior{position:absolute;top:15.5%;left:50%;transform:translate(-50%);font-size:1.8cqw;border-radius:2cqw;background:#10182ed9;border:1px solid #ffc475;padding:.26em .96em}
 #time{font-size:3.34cqw}
 #duel button:focus-visible{outline-offset:-4px}
-#toast{position:absolute;left:50%;top:13%;transform:translateX(-50%);border-radius:30px;background:#0b2239f2;border:1px solid #ffe290;padding:1dvh 1.5vw;z-index:4;pointer-events:none;font-size:clamp(11px,1.45vw,3.05dvh);text-align:center}
+#toast{position:absolute;left:50%;top:27%;transform:translateX(-50%);border-radius:30px;background:#0b2239f2;border:1px solid #ffe290;padding:1dvh 1.5vw;z-index:4;pointer-events:none;font-size:clamp(11px,1.45vw,3.05dvh);text-align:center}
 #loading{font-family:Georgia,"Malgun Gothic",serif;letter-spacing:.05em;line-height:1.8}
 @media(orientation:portrait){#rotate{display:grid}}
 @media(max-height:355px){#controls{bottom:1.4%}#controls button,#controls #upgrade{min-height:27px}.dialog{padding:2dvh 2vw}#options{bottom:1.5%}.empires canvas{height:14dvh}}
@@ -90,5 +90,5 @@ button:focus-visible{outline:3px solid #fff}button:disabled{cursor:default;opaci
 <section id="dialog" hidden><div class="dialog" role="dialog" aria-labelledby="heading" aria-modal="true"><div class="eyebrow" id="sub"></div><b id="heading"></b><p id="copy"></p><div id="extras"></div><div id="actions"></div></div></section>
 <div id="loading">DICE OF EMPIRES<br>제국을 준비하고 있습니다</div><div id="rotate">기기를 가로로 돌려 주세요.</div>
 </main>
-<script src="./game-ef76e379c12f.js"></script>
+<script src="./game-99deb44ad29b.js"></script>
 </body></html>
