@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%23102743%22%20stroke%3D%22%23dbac53%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20fill%3D%22%23ffdf88%22%20d%3D%22M16%203%2019%209%2016%2014%2013%209Z%22%2F%3E%3Cg%20fill%3D%22%23ffdf88%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2210%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2210%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2217%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2223%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2223%22%20r%3D%222.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><meta name="theme-color" content="#101c2e"><meta name="description" content="주사위로 이동하고 영토를 넓혀 제국을 세우세요. 4개국의 가로형 전략 보드게임"><title>Dice of Empires · 제국의 시대</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%227%22%20fill%3D%22%23102743%22%20stroke%3D%22%23dbac53%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20fill%3D%22%23ffdf88%22%20d%3D%22M16%203%2019%209%2016%2014%2013%209Z%22%2F%3E%3Cg%20fill%3D%22%23ffdf88%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2210%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2210%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2217%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2223%22%20r%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2223%22%20r%3D%222.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"><meta name="theme-color" content="#101c2e"><meta name="description" content="주사위로 이동하고 영토를 넓혀 제국을 세우세요. 4개국의 가로형 전략 보드게임"><title>Dice of Empires · 제국 건설전</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent} body{touch-action:manipulation;margin:0;background:#101c2e;color:#fff2cb;font-family:"Malgun Gothic",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
 [hidden]{display:none!important}#app{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden;isolation:isolate;--gold:#ffdc87;--navy:#08192b;--v:min(.1vw,.1777dvh);--panel:min(16.3%,34dvh)}
@@ -114,7 +114,7 @@ html{font-size:min(.1184834vw,.2564103dvh)}
 #options button,#controls button{pointer-events:auto}
 #options .player{padding:5rem 10rem 5rem 6rem}
 .player.lost{filter:grayscale(.95);opacity:.8}
-.player.wanted:after{content:'현상금';position:absolute;top:-6rem;left:8rem;color:#ffecb5;background:#932716;border-radius:3rem;font-size:10rem;padding:0 4rem;border:1px solid #f7c665}
+.player.wanted:after{content:'방어 중';position:absolute;top:-6rem;left:8rem;color:#ffecb5;background:#932716;border-radius:3rem;font-size:10rem;padding:0 4rem;border:1px solid #f7c665}
 #labels{position:absolute;top:12rem;right:218rem;width:55rem;height:33rem;font-size:max(11px,12rem);color:var(--gold)}
 .square #labels{right:51rem;top:83rem}
 #act.throw{touch-action:none;user-select:none;-webkit-touch-callout:none}
@@ -129,6 +129,26 @@ html{font-size:min(.1184834vw,.2564103dvh)}
 @keyframes enlarge{from{transform:scale(.6);opacity:.4}}
 #toast{top:auto;bottom:3%;max-width:52%}
 @media(max-aspect-ratio: 3/2){#order{right:9rem;width:134rem}#side{left:9rem;width:134rem}}
+#develop{top:64%;left:calc(50% + 102rem);width:63rem;min-height:36rem;font-size:14rem}
+#touch{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1.25fr;gap:.32em}
+#touch button{position:static;background:linear-gradient(#254967,#112238);border-radius:.55em;border:2px solid #cca461;padding:.2em;color:#ffdf94;font-size:1.17em;box-shadow:inset 0 0 0 1px #50320e}
+#touch button:nth-child(n+4){background:linear-gradient(#315944,#12312d)}
+#touch button:disabled{filter:saturate(.45);opacity:.89}
+#touch button small{display:block;font-size:.75em;color:#fff6d8;word-break:keep-all;margin-top:.3em}
+.contest{display:flex;gap:2vw;justify-content:center;margin:2dvh 0 3dvh}
+.contest>div{border-top:3px solid var(--team);padding:1.2dvh 1vw;background:#071727;border-radius:9px;min-width:17vw;font-size:3dvh}
+.contest>div>div{display:flex;justify-content:center;gap:.5vw;margin-top:1.5dvh;perspective:400px}
+.die{display:grid;place-content:center;font:7dvh/1 'Segoe UI Symbol',sans-serif;background:linear-gradient(#fff6cd,#eec483);color:#401f0d;border-radius:1dvh;width:6.7dvh;height:6.7dvh;box-shadow:0 .6dvh #93622e}
+.rolling{transform-style:preserve-3d;animation:toss .65s ease-out backwards;background:none;box-shadow:none;width:6.2dvh;height:6.2dvh}
+.rolling i{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center;background:linear-gradient(135deg,#fff8e0,#f4c883);border:1px solid #b37c39;border-radius:17%;padding:8%;backface-visibility:hidden}
+.rolling em{width:73%;height:73%;border-radius:100%;background:#502408;box-shadow:inset 0 .3dvh #311407}
+.rolling[aria-label="6점"] em{background:#d33620}
+.contest>div>div{gap:1.2dvh}
+#dialog[data-type=result] .contest{pointer-events:none}
+#dialog[data-type=result] .eyebrow{visibility:hidden}
+@keyframes toss{from{transform:translateY(-13dvh) rotateX(510deg) rotateY(270deg) rotateZ(235deg);opacity:0}70%{transform:translateY(1dvh) rotateX(25deg)}85%{transform:translateY(-1.6dvh)}}
+#dialog[data-type=result] #heading,#dialog[data-type=result] #copy{animation:reveal 1.15s both}
+@keyframes reveal{0%,78%{opacity:0}100%{opacity:1}}
 </style></head>
 <body>
 <div hidden><img id="art" src="./bbd2c43e7372.webp" alt=""><img id="map" src="./c7f6b076e0ec.webp" alt=""><img id="duelArt" src="./71917ef358ed.webp" alt=""></div>
@@ -143,15 +163,14 @@ html{font-size:min(.1184834vw,.2564103dvh)}
 </div>
 <div id="controls">
 <div id="turn" class="mid" role="status"></div>
-<div id="order"><button id="upgrade" hidden>부대 진급</button></div>
-<button id="view" class="mid play panel"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L0 7v1h24V7L12 1ZM2 9h20v1H2zM4 11h3v8H4zM10.5 11h3v8h-3zM17 11h3v8h-3zM2 20h20v1H2zM0 22h24v1H0z"/></svg>내정 · 재정비</button>
+<div id="order"></div>
+<button id="view" class="mid play panel"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L0 7v1h24V7L12 1ZM2 9h20v1H2zM4 11h3v8H4zM10.5 11h3v8h-3zM17 11h3v8h-3zM2 20h20v1H2zM0 22h24v1H0z"/></svg>내정 · 카드</button><button id="develop" class="mid gold" hidden>증축</button>
 <button id="act" class="mid throw" aria-label="주사위 굴리기"></button>
 </div>
 <div id="toast" role="status" hidden></div>
-<section id="duel" hidden><div id="table"><img id="battle" alt="전술 대결"><div id="time">5.0</div><div id="enemy"></div><div id="strength"></div><div id="prior"></div>
-<button aria-label="돌격"></button><button aria-label="방진"></button><button aria-label="기습"></button></div></section>
+
 <section id="dialog" hidden><div class="dialog" role="dialog" aria-labelledby="heading" aria-modal="true"><div class="eyebrow" id="sub"></div><b id="heading"></b><p id="copy"></p><div id="extras"></div><div id="actions"></div></div></section>
 <div id="loading">DICE OF EMPIRES<br>제국을 준비하고 있습니다</div><div id="rotate">기기를 가로로 돌려 주세요.</div>
 </main>
-<script src="./game-01102166a15a.js"></script>
+<script src="./game-64ce75257cc2.js"></script>
 </body></html>
