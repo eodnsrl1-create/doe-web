@@ -13,11 +13,6 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;font-
 #controls,#options,#touch{z-index:2}
 button:focus-visible{outline:3px solid #fff}button:disabled{cursor:default;opacity:.76}button:active{filter:brightness(1.24)}
 .gold{background:linear-gradient(#fff0a7,#ecac30 45%,#ce790b 85%,#fab929);color:#3c200b;border:1px solid #fff2a3;text-shadow:0 1px 0 #ffe7a7;box-shadow:inset 0 0 0 2px #965008,inset 0 0 0 3px #ffec85,0 3px 11px #22140899}
-#controls{position:absolute;right:1.25%;width:var(--panel);bottom:4.6%;display:grid;gap:max(4px,1.3dvh)}
-#controls button{min-height:clamp(37px,9.5dvh,110px);font-size:max(12px,calc(17 * var(--v)));padding:0}
-#controls .gold{font-size:clamp(11px,1.85vw,3.9dvh);min-height:clamp(42px,11dvh,130px)}
-#options{position:absolute;left:1.2%;width:var(--panel);bottom:3.5%;display:flex;gap:4%;align-items:center}
-#options button{font-size:clamp(9px,1.30vw,2.66dvh);height:clamp(33px,7.4dvh,90px);padding:0;flex:1}
 #dialog,#duel,#rotate,#loading{position:absolute;inset:0;display:grid;place-items:center;background:#050e1b98;z-index:10}
 #loading,#rotate{text-align:center;background:radial-gradient(#193853,#071424);font-size:clamp(14px,2vw,32px);padding:22px}
 #rotate{display:none;z-index:25}#dialog{z-index:21;backdrop-filter:blur(3px);overflow:auto;padding:2dvh}
@@ -32,11 +27,6 @@ button:focus-visible{outline:3px solid #fff}button:disabled{cursor:default;opaci
 #strength{top:5%;left:86.2%;width:4.6%;height:5.5%;background:#0b2135;font-size:2cqw}
 #duel button{position:absolute;bottom:2%;height:23%;width:31%;background:none;border:0;box-shadow:none}
 #duel button:hover{background:#fff3af22}#duel button:nth-of-type(1){left:2%}#duel button:nth-of-type(2){left:34.5%}#duel button:nth-of-type(3){left:67%}
-#options{bottom:2.65%;gap:4%}
-#options button{min-width:0}#controls{bottom:3.8%;gap:1dvh}
-#controls button{min-height:clamp(32px,8.6dvh,95px)}
-#controls .gold{min-height:clamp(35px,10dvh,109px)}
-#controls #upgrade{font-size:clamp(10px,1.46vw,3dvh);min-height:clamp(30px,7.5dvh,78px)}
 #dialog{background:radial-gradient(ellipse,#0d1a2a25,#010819ac);backdrop-filter:blur(2.2px)}
 .dialog{background:radial-gradient(ellipse at 50% -20%,#294c67,#0a1e33 75%);width:max-content;min-width:min(43vw,700px);max-width:min(90%,1080px);max-height:93dvh;overflow:auto;padding:clamp(10px,3.5dvh,36px) clamp(14px,2.5vw,46px);border-radius:12px;box-shadow:inset 0 0 0 3px #463528,inset 0 0 0 4px #d4ae5e90,0 16px 50px #000a;scrollbar-width:thin}
 .dialog b{font-size:clamp(17px,3vw,4.75dvh);letter-spacing:.025em;text-shadow:0 1px 2px #140a02}
@@ -75,20 +65,93 @@ button:focus-visible{outline:3px solid #fff}button:disabled{cursor:default;opaci
 #toast{position:absolute;left:50%;top:27%;transform:translateX(-50%);border-radius:30px;background:#0b2239f2;border:1px solid #ffe290;padding:1dvh 1.5vw;z-index:4;pointer-events:none;font-size:clamp(11px,1.45vw,3.05dvh);text-align:center}
 #loading{font-family:Georgia,"Malgun Gothic",serif;letter-spacing:.05em;line-height:1.8}
 @media(orientation:portrait){#rotate{display:grid}}
-@media(max-height:355px){#controls{bottom:1.4%}#controls button,#controls #upgrade{min-height:27px}.dialog{padding:2dvh 2vw}#options{bottom:1.5%}.empires canvas{height:14dvh}}
+@media(max-height:355px){.dialog{padding:2dvh 2vw}#options{bottom:1.5%}.empires canvas{height:14dvh}}
+.panel{border:1rem solid #f4d18a;background:linear-gradient(#204361,#0b2035 65%,#0e243e);box-shadow:var(--edge);border-radius:8rem}
+.player{width:155rem;position:absolute;--gap:10rem;padding:5rem 10rem 5rem 6rem;text-align:left;border-left:3rem solid var(--team)}
+.head{display:flex;align-items:center;gap:9rem;height:49rem}
+.face{position:relative;flex:none;background:var(--team);border-radius:50%;width:45rem;height:45rem;display:grid;place-items:center;box-shadow:0 0 0 1.5rem #f7cf85,0 0 0 3rem #071626}
+.face canvas{width:40rem;height:40rem;border-radius:50%;object-fit:cover}
+.badge{position:absolute;bottom:-2rem;right:-2rem;color:white;background:var(--team);font-size:10rem;text-align:center;border:1rem solid #ffe2a4;border-radius:50%;width:17rem;line-height:15rem}
+.info{flex:auto;display:grid;row-gap:2rem}
+.cell{display:flex;justify-content:space-between;align-items:center;color:#fff3d3;font-size:15rem;line-height:19rem}
+#p0 .cell:first-child{font-size:14rem}.cell small{color:#ffdc8e;font-size:12rem}
+.score{padding-top:2rem;border-top:1px solid #ffdd883d;color:#ffe19b;font:700 16rem Arial}
+.score small{font:700 10.5rem 'Malgun Gothic',sans-serif;color:#c5d7e6}
+#p1{top:var(--gap);left:var(--gap)}#p2{top:var(--gap);right:var(--gap)}#p3{bottom:var(--gap);left:var(--gap)}
+#p0{bottom:var(--gap);right:var(--gap);width:155rem}
+.player.active{box-shadow:var(--edge),0 0 11rem #ffbf448c;border-color:#fff3ae;border-left-color:var(--team)}
+.stats{display:flex;justify-content:space-between;padding:5rem 0 2rem;gap:3rem;border-top:1px solid #efc8877a;margin:3rem 0 0 1rem}
+.stat{flex:1;display:flex;flex-direction:column;color:#ffda87;align-items:center;font:bold 15rem Arial;gap:2rem}
+.stat+.stat{border-left:1px solid #e6c88752}
+.stat span{display:flex;align-items:center;gap:2rem;font:bold 11rem 'Malgun Gothic';color:#ffefc6}
+.stat canvas{width:14rem;height:14rem}
+#era{position:absolute;top:12rem;left:176rem;display:flex;gap:6rem;align-items:center;font-size:13rem;padding:5rem 10rem;color:var(--gold)}
+#era b{color:#fff2cf;font:700 14rem Georgia}#info{position:absolute;top:12rem;right:176rem;width:35rem;height:33rem;display:grid;place-items:center}
+#info svg{width:17rem}
+.mid{position:absolute;left:50%;transform:translate(-50%,-50%);text-align:center}
+#turn{top:30.3%;color:white;text-align:center;padding:2rem 9rem;border:1rem solid #ebd58e;background:#102b3bdf;font-size:12rem;border-radius:18rem;box-shadow:0 1rem 4rem #3b2f1677}
+
+.throw{top:45.5%;height:89rem;width:170rem;background:none;border:none;border-radius:45%;box-shadow:0 0 24rem #ffe86f5e,inset 0 0 15rem #ffea8b38}
+.throw:hover{box-shadow:0 0 28rem #fff299bb,inset 0 0 24rem #fff8aa8c}
+#view{top:65.5%;width:139rem;height:37rem;display:flex;align-items:center;justify-content:center;gap:8rem;color:var(--gold);font-size:14rem}
+#view svg{width:20rem}
+@media(max-aspect-ratio: 8/5){#era{left:170rem} #turn{top:31%} #view{top:63%}}
+.square #era{top:83rem;left:10rem}.square #info{top:83rem;right:10rem}
+.throw::before,.throw::after{position:absolute;content:'✦';color:#fffde0;font-size:24rem;top:29%;left:3rem;text-shadow:0 0 8rem #ffba00,0 0 3rem #ffab00}
+.throw::after{top:49%;left:auto;right:3rem;font-size:17rem}
+@media(max-height:451px){.cell small,.stat span{font-size:max(9px,11rem)}.stat{font-size:max(12px,14rem)}#view{height:max(32px,37rem);font-size:max(12px,14rem)}#turn{font-size:max(10px,11.8rem)}}
+
+html{font-size:min(.1184834vw,.2564103dvh)}
+#app{--edge:inset 0 0 0 1rem #4b2c16,inset 0 0 0 2rem #c49650,inset 0 0 0 3rem #0e2236,0 3rem 7rem #190b0780}
+.panel{font-weight:bold}
+#turn{pointer-events:none;white-space:nowrap;color:#ffe7a8;padding-inline:7rem}
+.player.active{outline:1.5rem solid #ffda73;box-shadow:var(--edge),0 0 14rem #ffbd39cc}
+.player.active .face{box-shadow:0 0 0 2rem #ffec98,0 0 9rem #ffc240}
+@media(min-aspect-ratio:2/1){#turn{top:30.9%;font-size:11rem}}
+@media(max-aspect-ratio:1.72){.square .player{width:148rem}.square #p0{width:148rem}}
+#controls button,#options button{padding:0}
+#options,#controls{position:absolute;inset:0;pointer-events:none}
+#options button,#controls button{pointer-events:auto}
+#options .player{padding:5rem 10rem 5rem 6rem}
+.player.lost{filter:grayscale(.95);opacity:.8}
+.player.wanted:after{content:'현상금';position:absolute;top:-6rem;left:8rem;color:#ffecb5;background:#932716;border-radius:3rem;font-size:10rem;padding:0 4rem;border:1px solid #f7c665}
+#labels{position:absolute;top:12rem;right:218rem;width:55rem;height:33rem;font-size:max(11px,12rem);color:var(--gold)}
+.square #labels{right:51rem;top:83rem}
+#act.throw{touch-action:none;user-select:none;-webkit-touch-callout:none}
+#order{position:absolute;top:50%;right:16rem;width:143rem;transform:translateY(-50%);display:grid;gap:6rem}
+#order button{font-size:max(11px,13rem);min-height:max(30px,36rem)}
+#view.back{position:static;transform:none;width:auto;font-size:max(11px,13rem)}
+#act.port{top:45%;width:150rem;height:42rem;font-size:15rem}
+#side{position:absolute;top:50%;left:13rem;transform:translateY(-50%);width:149rem;font-size:max(10px,12rem);line-height:1.6;text-align:center;padding:9rem;white-space:pre-line}
+#rolls{display:flex;gap:8rem;justify-content:center;margin-top:4rem}
+#rolls span{display:grid;place-items:center;color:#633614;background:linear-gradient(#fff6d6,#f5cc8d);font:bold 18rem Arial;width:27rem;height:27rem;border-radius:5rem}
+#extras .zoom{display:block;width:clamp(80px,27dvh,234px);aspect-ratio:1;margin:auto;border:2px solid #ddb564;border-radius:12%;animation:enlarge .21s ease-out}
+@keyframes enlarge{from{transform:scale(.6);opacity:.4}}
+#toast{top:auto;bottom:3%;max-width:52%}
+@media(max-aspect-ratio: 3/2){#order{right:9rem;width:134rem}#side{left:9rem;width:134rem}}
 </style></head>
 <body>
 <div hidden><img id="art" src="./bbd2c43e7372.webp" alt=""><img id="map" src="./c7f6b076e0ec.webp" alt=""><img id="duelArt" src="./71917ef358ed.webp" alt=""></div>
 <main id="app">
 <canvas id="world" aria-label="실시간 3D 보드"></canvas><canvas id="ui"></canvas>
 <div id="touch" hidden></div>
-<div id="options"><button id="auto" aria-pressed="true">자동 전환</button><button id="info">메뉴</button></div>
-<div id="controls"><button id="upgrade" hidden>부대 진급</button><button id="view">내정 · 재정비</button><button id="act" class="gold">주사위 굴리기</button></div>
+<div id="options">
+<div id="era" class="panel"></div>
+<button class="panel" id="labels" aria-label="지명과 번호 전환">번호</button>
+<button class="panel" id="info" aria-label="메뉴"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.1"><path d="M0 3H20 M0 10H20 M0 17H20"/></svg></button>
+<div id="side" class="panel" hidden><div id="summary"></div><div id="rolls"></div></div>
+</div>
+<div id="controls">
+<div id="turn" class="mid" role="status"></div>
+<div id="order"><button id="upgrade" hidden>부대 진급</button></div>
+<button id="view" class="mid play panel"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L0 7v1h24V7L12 1ZM2 9h20v1H2zM4 11h3v8H4zM10.5 11h3v8h-3zM17 11h3v8h-3zM2 20h20v1H2zM0 22h24v1H0z"/></svg>내정 · 재정비</button>
+<button id="act" class="mid throw" aria-label="주사위 굴리기"></button>
+</div>
 <div id="toast" role="status" hidden></div>
 <section id="duel" hidden><div id="table"><img id="battle" alt="전술 대결"><div id="time">5.0</div><div id="enemy"></div><div id="strength"></div><div id="prior"></div>
 <button aria-label="돌격"></button><button aria-label="방진"></button><button aria-label="기습"></button></div></section>
 <section id="dialog" hidden><div class="dialog" role="dialog" aria-labelledby="heading" aria-modal="true"><div class="eyebrow" id="sub"></div><b id="heading"></b><p id="copy"></p><div id="extras"></div><div id="actions"></div></div></section>
 <div id="loading">DICE OF EMPIRES<br>제국을 준비하고 있습니다</div><div id="rotate">기기를 가로로 돌려 주세요.</div>
 </main>
-<script src="./game-7201b3631708.js"></script>
+<script src="./game-8accb489f988.js"></script>
 </body></html>
