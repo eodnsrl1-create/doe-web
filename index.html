@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101c2e"><meta name="description" content="주사위로 이동하고 영토를 넓혀 제국을 세우세요. 4개국의 가로형 전략 보드게임"><title>Dice of Empires · 01 · 한양</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#101c2e;color:#fff2cb;font-family:"Malgun Gothic",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+[hidden]{display:none!important}#app{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden;isolation:isolate;--gold:#ffdc87;--navy:#08192b;--v:min(.1vw,.1777dvh);--panel:min(16.3%,34dvh)}
+#world,#ui,#touch{position:absolute;width:100%;height:100%;inset:0}
+#ui{pointer-events:none}
+#touch{pointer-events:none}#touch button{position:absolute;pointer-events:auto;background:transparent;border:0;box-shadow:none;border-radius:50%}
+#touch button:hover,#touch button:active{background:radial-gradient(ellipse,#ffe77944,transparent 62%)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;font-weight:800;border:1px solid #e4bb6c;border-radius:calc(8 * var(--v));background:linear-gradient(#204263,#081d32);box-shadow:inset 0 0 0 2px #624829,inset 0 0 0 3px #f0c57488,0 3px 8px #08050361;text-shadow:0 1px 2px #03070c}
+#app::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 54%,#07061238 100%);z-index:0}
+#controls,#options,#touch{z-index:2}
+button:focus-visible{outline:3px solid #fff}button:disabled{cursor:default;opacity:.76}button:active{filter:brightness(1.24)}
+.gold{background:linear-gradient(#fff0a7,#ecac30 45%,#ce790b 85%,#fab929);color:#3c200b;border:1px solid #fff2a3;text-shadow:0 1px 0 #ffe7a7;box-shadow:inset 0 0 0 2px #965008,inset 0 0 0 3px #ffec85,0 3px 11px #22140899}
+#controls{position:absolute;right:1.25%;width:var(--panel);bottom:4.6%;display:grid;gap:max(4px,1.3dvh)}
+#controls button{min-height:clamp(37px,9.5dvh,110px);font-size:calc(19 * var(--v));padding:0}
+#controls .gold{font-size:max(12px,calc(18.5 * var(--v)));min-height:clamp(42px,11dvh,130px)}
+#options{position:absolute;left:1.2%;width:var(--panel);bottom:3.5%;display:flex;gap:4%;align-items:center}
+#options button{font-size:clamp(9px,1.30vw,2.66dvh);height:clamp(33px,7.4dvh,90px);padding:0;flex:1}
+#dialog,#duel,#rotate,#loading{position:absolute;inset:0;display:grid;place-items:center;background:#050e1b98;z-index:10}
+#loading,#rotate{text-align:center;background:radial-gradient(#193853,#071424);font-size:clamp(14px,2vw,32px);padding:22px}
+#rotate{display:none;z-index:25}#dialog{z-index:21;backdrop-filter:blur(3px);overflow:auto;padding:2dvh}
+.dialog{background:radial-gradient(ellipse at top,#204466,#071526);border:2px solid #f5d38a;border-radius:14px;outline:1px solid #af8043;outline-offset:4px;text-align:center;min-width:42%;max-width:75%;padding:4dvh 3vw;box-shadow:0 10px 60px #0009}
+.dialog b{font-size:calc(27 * var(--v));color:#ffe29d}
+.dialog p{white-space:pre-line;line-height:1.65;font-size:max(12px,calc(16 * var(--v)));margin:2.5dvh 0}
+.dialog button{padding:1.6dvh 2vw;font-size:max(13px,calc(16 * var(--v)));margin:0 .35vw}
+#duel{background:#08182d}#table{width:min(100%,177.68dvh);aspect-ratio:1672/941;position:relative;container-type:inline-size}
+#battle{width:100%;height:100%}
+#time,#strength{position:absolute;display:grid;place-items:center;font-size:3.45cqw;font-weight:900;color:#ffeeb3;line-height:1}
+#time{top:9%;left:44.8%;width:10.4%;height:6.2%;background:#77100a;border-radius:1cqw}
+#strength{top:5%;left:86.2%;width:4.6%;height:5.5%;background:#0b2135;font-size:2cqw}
+#duel button{position:absolute;bottom:2%;height:23%;width:31%;background:none;border:0;box-shadow:none}
+#duel button:hover{background:#fff3af22}#duel button:nth-of-type(1){left:2%}#duel button:nth-of-type(2){left:34.5%}#duel button:nth-of-type(3){left:67%}
+#trial{font-size:max(12px,calc(16 * var(--v)));margin-bottom:2.5dvh}
+#trial .row{display:flex;align-items:center;justify-content:space-between;gap:2vw;margin:1.4dvh 0;padding:0 .7vw}
+#trial button{font-size:inherit;min-width:8.3vw;min-height:35px;padding:.9dvh 1.2vw}
+#trial button[aria-pressed=true]{border-color:#fce48f;background:#965121;box-shadow:inset 0 0 0 2px #4b2a12,inset 0 0 0 3px #ecae36}
+#outcome{border:1px solid #b38743;background:#07182b;display:block;border-radius:6px;margin:1.7dvh 0 0;padding:2dvh 1.8vw;line-height:1.6;white-space:pre-line}
+#outcome[data-status="탈락"]{color:#ffb8a8}
+#outcome[data-status="생존"]{color:#acffd5}
+@media(orientation:portrait){#rotate{display:grid}}
+</style></head>
+<body>
+<div hidden><img id="art" src="./bbd2c43e7372.webp" alt=""><img id="map" src="./c7f6b076e0ec.webp" alt=""><img id="hero" src="./37fcb8327986.webp" alt=""></div>
+<main id="app">
+<canvas id="world" aria-label="실시간 3D 보드"></canvas><canvas id="ui"></canvas>
+<div id="touch" hidden></div>
+<div id="options"><button id="auto" aria-pressed="true">자동 전환</button><button id="info">시연 안내</button></div>
+<div id="controls"><button id="view">내정 · 재정비</button><button id="act" class="gold">주사위 굴리기</button></div>
+<section id="duel" hidden><div id="table"><img id="battle" src="./71917ef358ed.webp" alt="전술 대결"><div id="time">5.0</div><div id="strength"></div>
+<button aria-label="돌격"></button><button aria-label="방진"></button><button aria-label="기습"></button></div></section>
+<section id="dialog" hidden><div class="dialog" role="dialog"><b></b><p></p>
+<div id="trial" hidden>
+<div class="row">가용 시민<span><button id="cit0">0명</button><button id="cit1">1명</button></span></div>
+<div class="row">내야 할 통행료<span><button id="fee39">39금</button><button id="fee40">40금</button><button id="fee41">41금</button></span></div>
+<output id="outcome" aria-live="polite"></output>
+</div>
+<button id="no"></button><button id="inspect" hidden>탈락 시험</button><button id="yes" class="gold"></button></div></section>
+<div id="loading">DICE OF EMPIRES<br>보드를 준비하고 있습니다</div><div id="rotate">기기를 가로로 돌려 주세요.</div>
+</main>
+<script src="./game-ec52048c5266.js"></script>
+</body></html>
